@@ -1,0 +1,105 @@
+/* --- 1. BASE RESET (Crucial for Responsive Design) --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0f172a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px; /* Reduced side padding so it doesn't squish on mobile */
+    min-height: 100vh;
+}
+
+#main { 
+    width: 100%; 
+    max-width: 800px; 
+    text-align: center; 
+}
+
+/* --- 2. LAYOUT & TYPOGRAPHY --- */
+h1 {
+    margin-bottom: 20px;
+}
+
+.input-container { 
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 30px; 
+}
+
+input { 
+    padding: 12px; 
+    border-radius: 5px; 
+    border: none; 
+    flex: 1; 
+    outline: none; 
+    font-size: 16px; /* 16px prevents iOS devices from auto-zooming when typing */
+}
+
+button { 
+    padding: 12px 20px; 
+    background-color: #3b82f6; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+button:hover { 
+    background-color: #2563eb; 
+}
+
+/* --- 3. THE GRID --- */
+#movie-container { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+    gap: 20px; 
+}
+
+.movie-card { 
+    background: #1e293b; 
+    padding: 20px; 
+    border-radius: 10px; 
+    border: 1px solid #334155; 
+    text-align: left; 
+    display: flex;
+    flex-direction: column; /* Pushes the delete button to the bottom */
+}
+
+.movie-card h3 { margin: 0 0 10px 0; color: #60a5fa; }
+.movie-card p { margin-bottom: 8px; font-size: 14px; }
+
+.delete-btn { 
+    margin-top: auto; /* Aligns button to the bottom of the card */
+    background: #ef4444; 
+    width: 100%; 
+}
+.delete-btn:hover { background: #dc2626; }
+
+/* --- 4. MEDIA QUERIES (Mobile Magic) --- */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 15px; /* Less padding on small screens */
+    }
+
+    .input-container {
+        flex-direction: column; /* Stack the input and button vertically */
+    }
+
+    input, button {
+        width: 100%; /* Make them stretch full width */
+    }
+
+    #movie-container {
+        /* On very small phones, force 1 card per row for better readability */
+        grid-template-columns: 1fr; 
+    }
+}
